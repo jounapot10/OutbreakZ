@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSX Retro 3D Engine</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <style>
+    /* Loading screen */
+    #loading-screen {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #0a0a12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.5s;
+    }
+    #loading-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #loading-screen h1 {
+      color: #8899cc;
+      font-family: 'Courier New', monospace;
+      font-size: 24px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #4455aa;
+    }
+    #loading-screen .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #334;
+      border-top-color: #8899cc;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    #loading-screen p {
+      color: #667;
+      font-family: 'Courier New', monospace;
+      margin-top: 15px;
+      font-size: 12px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loading-screen">
+    <h1>PSX RETRO 3D ENGINE</h1>
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Main container -->
+  <div id="game-container"></div>
+
+  <!-- Three.js -->
+  <script src="lib/three.r128.min.js"></script>
+
+  <!-- Engine.
+       The ?v= query string is a cache-buster: while developing, browsers kept
+       serving stale copies of these files and changes appeared not to apply.
+       Bump the number whenever you need to force a reload. -->
+  <script src="js/engine/psx-renderer.js?v=10"></script>
+  <script src="js/engine/psx-texture.js?v=10"></script>
+  <script src="js/engine/psx-scene-manager.js?v=10"></script>
+  <script src="js/engine/psx-character.js?v=17"></script>
+  <script src="js/engine/psx-audio.js?v=10"></script>
+
+  <!-- Game -->
+  <script src="js/game/psx-game.js?v=28"></script>
+  <script src="js/game/psx-demo-level.js?v=38"></script>
+  <script src="js/game/psx-town.js?v=2"></script>
+  <script src="js/game/psx-ui.js?v=21"></script>
+
+  <!-- Editor -->
+  <script src="js/editor/psx-assets.js?v=1"></script>
+  <script src="js/editor/psx-editor.js?v=11"></script>
+
+  <!-- Main -->
+  <script src="js/main.js?v=9"></script>
+
+  <!-- Hide loading screen when engine is ready -->
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        var loading = document.getElementById('loading-screen');
+        if (loading) loading.classList.add('hidden');
+      }, 500);
+    });
+  </script>
+</body>
+</html>
